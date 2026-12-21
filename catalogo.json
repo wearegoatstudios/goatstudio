@@ -1,0 +1,107 @@
+{
+  "marca": "GOAT Studios",
+  "instagram": "https://www.instagram.com/wearegoatstudio/",
+  "aviso": "Prototipos independientes. Vistas simuladas. Sin vínculo oficial con los clubes ni venta de entradas.",
+  "estadios": [
+    {
+      "id": "river",
+      "club": "River Plate",
+      "estadio": "El Monumental",
+      "ciudad": "Buenos Aires",
+      "visor": "estadios/river/index.html",
+      "ejemplo": "estadios/river/index.html#113/S/8/0",
+      "foto": "estadios/river/vista.jpg",
+      "interfaz": "estadios/river/interfaz.jpg",
+      "reels": [
+        {
+          "dia": 1,
+          "titulo": "Elegí tu asiento en el Monumental",
+          "segundos": 22.5,
+          "video": "reels/river/GOAT-River-Dia-1-Final.mp4",
+          "portada": "reels/river/GOAT-River-Dia-1-Final.jpg"
+        },
+        {
+          "dia": 2,
+          "titulo": "Mismo asiento, tres horarios",
+          "segundos": 17.5,
+          "video": "reels/river/GOAT-River-Dia-2-Final.mp4",
+          "portada": "reels/river/GOAT-River-Dia-2-Final.jpg"
+        },
+        {
+          "dia": 3,
+          "titulo": "Del césped al cielo",
+          "segundos": 18.5,
+          "video": "reels/river/GOAT-River-Dia-3-Final.mp4",
+          "portada": "reels/river/GOAT-River-Dia-3-Final.jpg"
+        }
+      ]
+    },
+    {
+      "id": "racing",
+      "club": "Racing Club",
+      "estadio": "El Cilindro",
+      "ciudad": "Avellaneda",
+      "visor": "estadios/racing/index.html",
+      "ejemplo": "estadios/racing/index.html#D4/M/10/1",
+      "foto": "estadios/racing/vista.jpg",
+      "interfaz": "estadios/racing/interfaz.jpg",
+      "reels": [
+        {
+          "dia": 4,
+          "titulo": "Elegí tu lugar en el Cilindro",
+          "segundos": 25.5,
+          "video": "reels/racing/GOAT-Racing-Dia-4.mp4",
+          "portada": "reels/racing/GOAT-Racing-Dia-4.jpg"
+        },
+        {
+          "dia": 5,
+          "titulo": "La noche del Bayern en Avellaneda",
+          "segundos": 23.5,
+          "video": "reels/racing/GOAT-Racing-Dia-5.mp4",
+          "portada": "reels/racing/GOAT-Racing-Dia-5.jpg"
+        },
+        {
+          "dia": 6,
+          "titulo": "El Cilindro desde el aire",
+          "segundos": 25.5,
+          "video": "reels/racing/GOAT-Racing-Dia-6.mp4",
+          "portada": "reels/racing/GOAT-Racing-Dia-6.jpg"
+        }
+      ]
+    },
+    {
+      "id": "central",
+      "club": "Rosario Central",
+      "estadio": "Gigante de Arroyito",
+      "ciudad": "Rosario",
+      "visor": "estadios/central/index.html",
+      "ejemplo": "estadios/central/index.html#R17/U/10/0",
+      "foto": "estadios/central/vista.jpg",
+      "interfaz": "estadios/central/interfaz.jpg",
+      "reels": [
+        {
+          "dia": 7,
+          "titulo": "100 años del Gigante de Arroyito",
+          "segundos": 29.5,
+          "video": "reels/central/GOAT-Central-Dia-7.mp4",
+          "portada": "reels/central/GOAT-Central-Dia-7.jpg"
+        },
+        {
+          "dia": 8,
+          "titulo": "¿Desde dónde verías el clásico?",
+          "segundos": 35.5,
+          "video": "reels/central/GOAT-Central-Dia-8.mp4",
+          "portada": "reels/central/GOAT-Central-Dia-8.jpg"
+        },
+        {
+          "dia": 9,
+          "titulo": "La noche del 4 a 0 en Arroyito",
+          "segundos": 36.5,
+          "video": "reels/central/GOAT-Central-Dia-9.mp4",
+          "portada": "reels/central/GOAT-Central-Dia-9.jpg"
+        }
+      ],
+      "estudio": "estadios/central/estudio.html"
+    }
+  ]
+}
