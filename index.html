@@ -64,7 +64,7 @@ nav ul a{text-decoration:none;font-weight:500;font-size:15px;color:#d9d6cf}nav u
 .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
 .frame{position:absolute;inset:var(--in,0px);border-radius:var(--r,0px);overflow:hidden;
   background:radial-gradient(120% 80% at 70% 25%,#ff7a12 0%,#c2410c 24%,#3a1406 55%,#0a0a0b 80%);will-change:inset}
-.frame video,.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(var(--z,1.12))}
+.frame video,.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(var(--z,1.03))}
 .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.25),rgba(10,10,11,.1) 40%,rgba(10,10,11,.85));opacity:var(--sh,1)}
 .htxt{position:absolute;inset:auto 0 0;padding-bottom:clamp(36px,7vh,80px);z-index:2}
 .htxt h1{font-size:clamp(40px,min(7.2vw,11vh),112px);letter-spacing:-.03em;max-width:13ch;transform:translateY(var(--ty,0px));opacity:var(--o1,1)}
@@ -85,7 +85,8 @@ nav ul a{text-decoration:none;font-weight:500;font-size:15px;color:#d9d6cf}nav u
   <div class="stick">
     <div class="frame" id="frame">
       <img src="assets/img/cabra-negra.jpg" alt="" fetchpriority="high">
-      <video id="heroVid" autoplay muted loop playsinline preload="auto" src="assets/video/goat-concepto.mp4" onerror="this.remove()" oncanplay="this.style.opacity=1" style="opacity:0;transition:opacity .6s"></video>
+      <video id="heroVid" autoplay muted loop playsinline preload="auto" onerror="this.remove()" oncanplay="this.style.opacity=1" style="opacity:0;transition:opacity .6s;object-position:50% 50%"></video>
+      <script>(function(){var v=document.getElementById("heroVid");v.src="assets/video/goat-concepto-"+(innerWidth>innerHeight*0.9?"hd":"movil")+".mp4";})()</script>
     </div>
     <div class="htxt"><div class="wrap">
       <h1>Creamos historias imposibles de <em>olvidar.</em></h1>
@@ -392,7 +393,7 @@ function frameLoop(){
   const p=RM?0:prog(top),e=ease(Math.min(1,p*1.4));
   const s=top.style;
   s.setProperty('--in',`${e*Math.min(innerHeight*.12,90)}px ${e*Math.min(innerWidth*.06,90)}px`);
-  s.setProperty('--r',`${e*28}px`);s.setProperty('--z',(1.12-e*.12).toFixed(3));
+  s.setProperty('--r',`${e*28}px`);s.setProperty('--z',(1.03-e*.03).toFixed(3));
   s.setProperty('--o1',Math.max(0,1-p*2.6).toFixed(3));s.setProperty('--ty',`${-p*120}px`);
   s.setProperty('--o2',Math.max(0,Math.min(1,(p-.45)*4,(1-p)*5)).toFixed(3));
   s.setProperty('--sh',(1-e*.4).toFixed(3));
@@ -464,7 +465,7 @@ car.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('#cN').click();if(e
 
 /* ===== TRABAJO ===== */
 const W=[
- {t:'Universo GOAT',d:'Identidad de marca: contenido generado con IA',c:'ia',k:'Proyecto propio',v:'goat-concepto.mp4',i:'goat-concepto.jpg',g:'#ff7a12,#3a1406',w:1},
+ {t:'Universo GOAT',d:'Identidad de marca: contenido generado con IA',c:'ia',k:'Proyecto propio',v:'goat-concepto-hd.mp4',i:'goat-concepto.jpg',g:'#ff7a12,#3a1406',w:1},
  {t:'Estadios 3D',d:'Monumental, Cilindro y Gigante de Arroyito',c:'3d',k:'Proyecto propio',src:'estadios/central/vista.jpg',g:'#0f3d1e,#0a0a0b',a:'#estadios'},
  {t:'Lamborghini',d:'Automotriz: estudio de luz y movimiento',c:'autos',k:'Autos',v:'lamborghini.mp4',i:'lamborghini.jpg',g:'#14532d,#0a0a0b'},
  {t:'Mercedes-Benz Clase G',d:'Automotriz: desierto y acción',c:'autos',k:'Autos',v:'mercedes-g.mp4',i:'mercedes-g.jpg',g:'#78350f,#0a0a0b'},
