@@ -176,10 +176,9 @@ nav ul a{text-decoration:none;font-weight:500;font-size:15px;color:#d9d6cf}nav u
 <style>
 #scrub{height:300vh;position:relative;padding:0}
 #scrub .stick{background:#050506}
-#scrub video{position:absolute;inset:0;margin:auto;height:100%;width:auto;max-width:100%;object-fit:cover}
+#scrub canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #scrub .fill{position:absolute;inset:-40px;background:url(assets/img/rolex-fondo.jpg) center/cover;filter:blur(40px) brightness(.45) saturate(1.2)}
 #scrub .fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,6,.85),transparent 35%,transparent 65%,rgba(5,5,6,.6))}
-#scrub video{box-shadow:0 0 80px rgba(0,0,0,.6)}
 #scrub .cap{position:absolute;z-index:2;left:clamp(16px,5vw,64px);right:clamp(16px,5vw,64px);bottom:clamp(28px,8vh,90px);display:grid}
 #scrub .cap div{grid-area:1/1;max-width:30ch;opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s}
 #scrub .cap div.on{opacity:1;transform:none}
@@ -187,12 +186,13 @@ nav ul a{text-decoration:none;font-weight:500;font-size:15px;color:#d9d6cf}nav u
 #scrub .cap span{display:block;color:#d9d6cf;margin-top:10px;font-size:clamp(15px,1.4vw,18px)}
 #scrub .bar{position:absolute;z-index:2;left:0;bottom:0;height:3px;background:var(--or);width:var(--p,0%)}
 #scrub .lbl{position:absolute;z-index:2;top:90px;right:clamp(16px,5vw,64px);font-size:13px;color:var(--mute)}
-@media(max-width:700px){#scrub video{width:100%;height:auto;max-height:100%}}
+#scrub .cap{text-shadow:0 2px 20px rgba(0,0,0,.7)}
+#scrub .load{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);font-size:13px;color:var(--mute);transition:opacity .4s}
 </style>
 <section id="scrub" aria-label="Rolex Milgauss avanzando con el scroll">
   <div class="stick">
     <div class="fill"></div>
-    <video id="scrubVid" muted playsinline preload="auto" src="assets/video/rolex-scrub.mp4" data-fallback="assets/video/rolex.mp4"></video>
+    <canvas id="scrubCv" aria-hidden="true"></canvas><div class="load" id="scrubLoad">Cargando…</div>
     <div class="lbl">Rolex Milgauss</div>
     <div class="cap" id="caps">
       <div><b>Cada detalle, cuadro por cuadro.</b><span>Scrolleá y la pieza avanza con vos.</span></div>
@@ -381,15 +381,26 @@ const mq=['Contenido con IA','Dirección creativa','Video & producto','Personaje
 const one='<span>'+mq.map(x=>x+' <i>✦</i>').join(' ')+'</span>';$('#mq').innerHTML=one+one;
 
 /* ===== SCROLL: hero que se enmarca + reloj cuadro por cuadro ===== */
-const top=$('#top'),frame=$('#frame'),scrub=$('#scrub'),sv=$('#scrubVid'),caps=[...document.querySelectorAll('#caps div')];
+const top=$('#top'),frame=$('#frame'),scrub=$('#scrub'),cv=$('#scrubCv'),ctx=cv.getContext('2d'),caps=[...document.querySelectorAll('#caps div')];
 const prog=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
 const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
-let target=0,shown=0,ticking=false;
-sv.addEventListener('error',()=>{if(sv.dataset.fallback&&!sv.dataset.tried){sv.dataset.tried=1;sv.src=sv.dataset.fallback}else sv.remove()});
+/* secuencia de cuadros del Rolex: carga progresiva (primero 1 de cada 8, después el resto) */
+const NF=132,frames=new Array(NF);let loaded=0,started=false,shown=0,drawn=-1,ticking=false;
+const src=i=>`assets/rolex-frames/f${String(i+1).padStart(3,'0')}.webp`;
+function startLoad(){if(started)return;started=true;
+  const order=[];for(const st of [8,4,2,1])for(let i=0;i<NF;i+=st)if(!order.includes(i))order.push(i);
+  let k=0;const next=()=>{if(k>=order.length)return;const i=order[k++],im=new Image();im.decoding='async';
+    im.onload=()=>{frames[i]=im;loaded++;if(loaded===1)$('#scrubLoad').style.opacity=0;drawn=-1;kick();next()};im.onerror=next;im.src=src(i)};
+  for(let c=0;c<6;c++)next();}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){startLoad();o.disconnect()}},{rootMargin:'150% 0px'}).observe(scrub);
+function sizeCv(){const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);drawn=-1}
+function nearest(i){for(let d=0;d<NF;d++){if(frames[i-d])return frames[i-d];if(frames[i+d])return frames[i+d]}return null}
+function drawFrame(i){const im=nearest(i);if(!im)return;const W=cv.width,H=cv.height,r=im.width/im.height;
+  const portrait=cv.clientWidth<cv.clientHeight*0.8;let h=H,w=h*r;if(portrait&&w<W){w=W;h=w/r}
+  ctx.clearRect(0,0,W,H);ctx.imageSmoothingQuality='high';ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);drawn=i}
 function frameLoop(){
   ticking=false;
   nav.classList.toggle('s',scrollY>innerHeight*1.6);
-  // hero
   const p=RM?0:prog(top),e=ease(Math.min(1,p*1.4));
   const s=top.style;
   s.setProperty('--in',`${e*Math.min(innerHeight*.12,90)}px ${e*Math.min(innerWidth*.06,90)}px`);
@@ -397,20 +408,16 @@ function frameLoop(){
   s.setProperty('--o1',Math.max(0,1-p*2.6).toFixed(3));s.setProperty('--ty',`${-p*120}px`);
   s.setProperty('--o2',Math.max(0,Math.min(1,(p-.45)*4,(1-p)*5)).toFixed(3));
   s.setProperty('--sh',(1-e*.4).toFixed(3));
-  // reloj
-  if(sv.isConnected&&sv.duration){
-    const q=prog(scrub);target=q*(sv.duration-.05);
-    shown+= (target-shown)*.25;
-    if(Math.abs(sv.currentTime-shown)>.01&&!sv.seeking)sv.currentTime=shown;
-    scrub.style.setProperty('--p',(q*100).toFixed(1)+'%');
-    const i=Math.min(caps.length-1,Math.floor(q*caps.length));caps.forEach((c,k)=>c.classList.toggle('on',k===i));
-    if(Math.abs(target-shown)>.005){ticking=true;requestAnimationFrame(frameLoop)}
-  }else{const q=prog(scrub),i=Math.min(caps.length-1,Math.floor(q*caps.length));caps.forEach((c,k)=>c.classList.toggle('on',k===i))}
+  const q=prog(scrub),target=q*(NF-1);
+  shown+=(target-shown)*(RM?1:.22);if(Math.abs(target-shown)<.05)shown=target;
+  const fi=Math.round(shown);if(fi!==drawn)drawFrame(fi);
+  scrub.style.setProperty('--p',(q*100).toFixed(1)+'%');
+  const ci=Math.min(caps.length-1,Math.floor(q*caps.length));caps.forEach((c,k)=>c.classList.toggle('on',k===ci));
+  if(shown!==target){ticking=true;requestAnimationFrame(frameLoop)}
 }
 const kick=()=>{if(!ticking){ticking=true;requestAnimationFrame(frameLoop)}};
-addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);
-sv.addEventListener('loadedmetadata',()=>{sv.pause();kick()});
-frameLoop();
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',()=>{sizeCv();kick()});
+sizeCv();frameLoop();
 
 /* ===== ESTADIOS =====
    Rutas relativas a la raíz del sitio. Copiá web/estadios y web/reels del paquete de originales. */
