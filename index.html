@@ -107,7 +107,7 @@ nav ul a{text-decoration:none;font-weight:500;font-size:15px;color:#d9d6cf}nav u
 .tag{display:inline-block;background:var(--or);color:#111;font:700 13px var(--h);padding:6px 12px;border-radius:999px;margin-bottom:18px}
 .sh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end;margin-bottom:44px}
 .sh .lead{margin:0}
-.std{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.std{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .sc{background:var(--bg);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .sc .ph{position:relative;aspect-ratio:16/10;background:linear-gradient(150deg,var(--c1),#0a0a0b)}
 .sc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -164,7 +164,7 @@ nav ul a{text-decoration:none;font-weight:500;font-size:15px;color:#d9d6cf}nav u
       <div><h3>Para clubes y productoras</h3><p>¿Querés mostrar cómo se ve tu estadio o recinto desde cada sector? Coordinemos una prueba con una tribuna de tu elección.</p></div>
       <a class="btn" href="https://ig.me/m/wearegoatstudio" target="_blank" rel="noopener">Pedir una demo para mi club</a>
     </div>
-    <p class="disc">Escribinos por Instagram con la palabra “DEMO” o a contacto@goatstudio.com.ar. Prototipos independientes de GOAT: River Plate, Racing Club y Rosario Central se muestran como estadios recreados, sin contratos, encargos ni avales de los clubes. Las vistas y la numeración son estimadas; no se procesan pagos, reservas ni ventas.</p>
+    <p class="disc">Escribinos por Instagram con la palabra “DEMO” o a contacto@goatstudio.com.ar. Prototipos independientes de GOAT: River Plate, Racing Club, Rosario Central y Boca Juniors se muestran como estadios recreados, sin contratos, encargos ni avales de los clubes. Las vistas y la numeración son estimadas; no se procesan pagos, reservas ni ventas.</p>
   </div>
 </section>
 <div id="vw" role="dialog" aria-modal="true" aria-labelledby="vwT">
@@ -424,11 +424,13 @@ sizeCv();frameLoop();
 const CLUBS=[
  {id:'river',club:'River Plate',st:'El Monumental',c1:'#7f1d1d',hash:'#113/S/8/0',d:'Elegí sector, fila y butaca. Día, atardecer y noche.'},
  {id:'racing',club:'Racing Club',st:'El Cilindro',c1:'#0c4a6e',hash:'#D4/M/10/1',d:'Butacas que se iluminan al pasar el cursor.'},
- {id:'central',club:'Rosario Central',st:'Gigante de Arroyito',c1:'#1e3a8a',hash:'#R17/U/10/0',d:'Incluye vista aérea nocturna del estadio.',extra:['Vista aérea de noche','#R17/U/10/2/air']}
+ {id:'central',club:'Rosario Central',st:'Gigante de Arroyito',c1:'#1e3a8a',hash:'#R17/U/10/0',d:'Incluye vista aérea nocturna del estadio.',extra:['Vista aérea de noche','#R17/U/10/2/air']},
+ {id:'boca',club:'Boca Juniors',st:'La Bombonera',c1:'#1e3a8a',hash:'#CI/12/7/0',d:'360° por sector, fila y asiento. Incluye la Vitrina xeneize con trofeos en 3D.',extra:['Vitrina xeneize','#vitrina']}
 ];
 const REELS={river:[[1,'Elegí tu asiento en el Monumental','GOAT-River-Dia-1-Final'],[2,'Mismo asiento, tres horarios','GOAT-River-Dia-2-Final'],[3,'Del césped al cielo','GOAT-River-Dia-3-Final']],
  racing:[[4,'Elegí tu lugar en el Cilindro','GOAT-Racing-Dia-4'],[5,'La noche del Bayern en Avellaneda','GOAT-Racing-Dia-5'],[6,'El Cilindro desde el aire','GOAT-Racing-Dia-6']],
- central:[[7,'100 años del Gigante de Arroyito','GOAT-Central-Dia-7'],[8,'¿Desde dónde verías el clásico?','GOAT-Central-Dia-8'],[9,'La noche del 4 a 0 en Arroyito','GOAT-Central-Dia-9']]};
+ central:[[7,'100 años del Gigante de Arroyito','GOAT-Central-Dia-7'],[8,'¿Desde dónde verías el clásico?','GOAT-Central-Dia-8'],[9,'La noche del 4 a 0 en Arroyito','GOAT-Central-Dia-9']],
+ boca:[[10,'La Bombonera en 3D','GOAT-Boca-Dia-10'],[11,'¿Desde dónde verías Boca-River?','GOAT-Boca-Dia-11'],[12,'La vitrina de Boca','GOAT-Boca-Dia-12']]};
 const webgl2=(()=>{try{return !!document.createElement('canvas').getContext('webgl2')}catch(e){return false}})();
 $('#std').innerHTML=CLUBS.map(c=>`<article class="sc"><div class="ph" style="--c1:${c.c1}"><img loading="lazy" src="estadios/${c.id}/vista.jpg" alt="Vista recreada de ${esc(c.st)}" onerror="this.remove()"><b>${esc(c.st)}</b></div>
  <div class="bd"><div style="font-weight:600">${esc(c.club)}</div><p>${esc(c.d)}</p>
@@ -473,7 +475,7 @@ car.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('#cN').click();if(e
 /* ===== TRABAJO ===== */
 const W=[
  {t:'Universo GOAT',d:'Identidad de marca: contenido generado con IA',c:'ia',k:'Proyecto propio',v:'goat-concepto-hd.mp4',i:'goat-concepto.jpg',g:'#ff7a12,#3a1406',w:1},
- {t:'Estadios 3D',d:'Monumental, Cilindro y Gigante de Arroyito',c:'3d',k:'Proyecto propio',src:'estadios/central/vista.jpg',g:'#0f3d1e,#0a0a0b',a:'#estadios'},
+ {t:'Estadios 3D',d:'Monumental, Cilindro, Gigante de Arroyito y Bombonera',c:'3d',k:'Proyecto propio',src:'estadios/central/vista.jpg',g:'#0f3d1e,#0a0a0b',a:'#estadios'},
  {t:'Lamborghini',d:'Automotriz: estudio de luz y movimiento',c:'autos',k:'Autos',v:'lamborghini.mp4',i:'lamborghini.jpg',g:'#14532d,#0a0a0b'},
  {t:'Mercedes-Benz Clase G',d:'Automotriz: desierto y acción',c:'autos',k:'Autos',v:'mercedes-g.mp4',i:'mercedes-g.jpg',g:'#78350f,#0a0a0b'},
  {t:'Porsche 911',d:'Automotriz: detalle de producto en estudio',c:'autos',k:'Autos',v:'porsche.mp4',i:'porsche.jpg',g:'#64748b,#0a0a0b'},
