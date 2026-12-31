@@ -432,7 +432,8 @@ const CLUBS=[
 const REELS={river:[[1,'Elegí tu asiento en el Monumental','GOAT-River-Dia-1-Final'],[2,'Mismo asiento, tres horarios','GOAT-River-Dia-2-Final'],[3,'Del césped al cielo','GOAT-River-Dia-3-Final']],
  racing:[[4,'Elegí tu lugar en el Cilindro','GOAT-Racing-Dia-4'],[5,'La noche del Bayern en Avellaneda','GOAT-Racing-Dia-5'],[6,'El Cilindro desde el aire','GOAT-Racing-Dia-6']],
  central:[[7,'100 años del Gigante de Arroyito','GOAT-Central-Dia-7'],[8,'¿Desde dónde verías el clásico?','GOAT-Central-Dia-8'],[9,'La noche del 4 a 0 en Arroyito','GOAT-Central-Dia-9']],
- boca:[[10,'La Bombonera en 3D','GOAT-Boca-Dia-10'],[11,'¿Desde dónde verías Boca-River?','GOAT-Boca-Dia-11'],[12,'La vitrina de Boca','GOAT-Boca-Dia-12']]};
+ boca:[[10,'La Bombonera en 3D','GOAT-Boca-Dia-10'],[11,'¿Desde dónde verías Boca-River?','GOAT-Boca-Dia-11'],[12,'La vitrina de Boca','GOAT-Boca-Dia-12']],
+ independiente:[[13,'La cancha del Rojo en 3D','GOAT-Independiente-Dia-13'],[14,'Elegí tu butaca en el Bochini','GOAT-Independiente-Dia-14'],[15,'La vitrina del Rey de Copas','GOAT-Independiente-Dia-15']]};
 const webgl2=(()=>{try{return !!document.createElement('canvas').getContext('webgl2')}catch(e){return false}})();
 $('#std').innerHTML=CLUBS.map(c=>`<article class="sc"><div class="ph" style="--c1:${c.c1}"><img loading="lazy" src="estadios/${c.id}/vista.jpg" alt="Vista recreada de ${esc(c.st)}" onerror="this.remove()"><b>${esc(c.st)}</b></div>
  <div class="bd"><div style="font-weight:600">${esc(c.club)}</div><p>${esc(c.d)}</p>
